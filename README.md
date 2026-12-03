@@ -18,7 +18,7 @@ It's temporary: how a site picks its skin is still open, and the picker stays un
 
 ## Installation
 
-The theme needs a Plone Aurora that loads `styles/tokens.css`, which no release does yet: until then, develop and test it against the `main` branch of Plone Aurora, as described in [Develop against an unreleased Plone Aurora](#develop-against-an-unreleased-plone-aurora).
+The theme needs Plone Aurora 1.0.0-alpha.31 or later, which loads its `styles/tokens.css`: `@plone/agave` 1.0.0-alpha.12, `@plone/plate` 1.0.0-alpha.32 and `@plone/registry` 4.0.0-alpha.11, its peer dependencies.
 
 Add `@plone/xmas-theme` to the dependencies of your Plone Aurora app:
 
@@ -135,7 +135,7 @@ After you pull changes in `core/`, run `make install build-core`.
 `pnpm-lock.yaml` doesn't change while `core/` exists, so you can't commit the checkout's versions by mistake.
 `.pnpmfile.cjs` does the linking, and only when `core/` exists.
 The Docker image uses the released packages: a frozen install refuses the checkout, and `.dockerignore` leaves it out.
-The acceptance tests in CI use a checkout of the `main` branch, with `pnpm install --no-frozen-lockfile`, until a release loads `styles/tokens.css`.
+The acceptance workflow also runs the tests against a checkout of the `main` branch, with `pnpm install --no-frozen-lockfile`, every day, to catch a change in Plone Aurora that breaks the theme before it's released.
 
 To use the released packages again, remove the checkout.
 
