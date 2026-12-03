@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.3 (2026-12-03)
+
+
+### Internal
+
+- Require Plone Aurora 1.0.0-alpha.32 or later, which loads `styles/tokens.css` and installs a single copy of each `@plone/*` package: `@plone/agave` 1.0.0-alpha.13, `@plone/plate` 1.0.0-alpha.33 and `@plone/registry` 4.0.0-alpha.11. The acceptance tests now run against the released packages too. @sneridagh 
+
 ## 1.0.0-alpha.1 (2026-12-03)
 
 
