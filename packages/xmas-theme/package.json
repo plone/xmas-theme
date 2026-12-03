@@ -28,8 +28,8 @@
     "release-alpha": "release-it --preRelease=alpha"
   },
   "peerDependencies": {
-    "@plone/agave": "^1.0.0-alpha.12",
-    "@plone/plate": "^1.0.0-alpha.32",
+    "@plone/agave": "^1.0.0-alpha.13",
+    "@plone/plate": "^1.0.0-alpha.33",
     "@plone/registry": "^4.0.0-alpha.11",
     "i18next": "catalog:",
     "react": "catalog:",

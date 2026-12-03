@@ -18,7 +18,7 @@ It's temporary: how a site picks its skin is still open, and the picker stays un
 
 ## Installation
 
-The theme needs Plone Aurora 1.0.0-alpha.31 or later, which loads its `styles/tokens.css`: `@plone/agave` 1.0.0-alpha.12, `@plone/plate` 1.0.0-alpha.32 and `@plone/registry` 4.0.0-alpha.11, its peer dependencies.
+The theme needs Plone Aurora 1.0.0-alpha.32 or later, which loads its `styles/tokens.css`: `@plone/agave` 1.0.0-alpha.13, `@plone/plate` 1.0.0-alpha.33 and `@plone/registry` 4.0.0-alpha.11, its peer dependencies.
 
 Add `@plone/xmas-theme` to the dependencies of your Plone Aurora app:
 
