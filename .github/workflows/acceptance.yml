@@ -10,23 +10,28 @@ on:
 
 env:
   NODE_VERSION: 24.x
-  # The theme is tested against this branch of Plone Aurora, checked out in
-  # core/ (the core overlay of `make core`), instead of the released
-  # packages: it needs `styles/tokens.css`, which no release loads yet.
-  CORE_BRANCH: main
 
 jobs:
 
+  # Against the released packages of the lock file, and against the main
+  # branch of Plone Aurora, checked out in core/ (the core overlay of
+  # `make core`), to catch a change that breaks the theme before a release.
   acceptance:
     runs-on: ubuntu-latest
+    name: Acceptance (Aurora ${{ matrix.aurora }})
+    strategy:
+      fail-fast: false
+      matrix:
+        aurora: [released, main]
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check out Plone Aurora ${{ env.CORE_BRANCH }} in core/
+      - name: Check out Plone Aurora main in core/
+        if: matrix.aurora == 'main'
         uses: actions/checkout@v7
         with:
           repository: plone/aurora
-          ref: ${{ env.CORE_BRANCH }}
+          ref: main
           path: core
 
       - name: Use Node.js ${{ env.NODE_VERSION }}
@@ -52,12 +57,18 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
+      - name: Install dependencies
+        if: matrix.aurora == 'released'
+        run: make install
+
       # The core overlay doesn't write the lock file, so a frozen install,
       # the default in CI, refuses it.
       - name: Install dependencies, with the packages of core/
+        if: matrix.aurora == 'main'
         run: pnpm install --no-frozen-lockfile
 
       - name: Build the packages of core/
+        if: matrix.aurora == 'main'
         run: make build-core
 
       - name: Install Playwright browsers
@@ -84,7 +95,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.1
         if: ${{ !cancelled() }}
         with:
-          name: playwright-acceptance-report
+          name: playwright-acceptance-report-${{ matrix.aurora }}
           path: |
             playwright-report
             acceptance/results
