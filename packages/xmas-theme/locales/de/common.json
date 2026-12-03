@@ -7,9 +7,9 @@
       "message": "Wir wünschen Ihnen frohe Festtage und ein friedliches neues Jahr.",
       "skins": "Skin",
       "skin": {
-        "noel": "Noel",
-        "neve": "Neve",
-        "dourado": "Dourado"
+        "holly": "Stechpalme",
+        "snow": "Schnee",
+        "gold": "Gold"
       }
     },
     "banner": {

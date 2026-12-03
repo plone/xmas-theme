@@ -67,9 +67,9 @@ const setSkin = (page: Page, skin: string | null) =>
 const CRANBERRY = 'rgb(158, 27, 50)';
 const PINE = 'rgb(31, 77, 58)';
 const GOLD = 'rgb(217, 178, 90)';
-const NEVE_BRAND = 'rgb(29, 95, 138)';
-const NEVE_PAGE = 'rgb(244, 248, 251)';
-const DOURADO_BRAND = 'rgb(138, 90, 0)';
+const SNOW_BRAND = 'rgb(29, 95, 138)';
+const SNOW_PAGE = 'rgb(244, 248, 251)';
+const GOLD_BRAND = 'rgb(138, 90, 0)';
 
 test('the default skin sets the tokens, and they reach what they drive', async ({
   page,
@@ -107,7 +107,7 @@ test('the shadcn components follow the skin', async ({ page }) => {
   await page.goto(`/${PAGE_ID}`);
   const greeting = page.locator('.season-greeting');
   // bg-primary: the theme points --primary at the brand
-  await expect(greeting.locator('[data-skin-option="noel"]')).toHaveCSS(
+  await expect(greeting.locator('[data-skin-option="holly"]')).toHaveCSS(
     'background-color',
     CRANBERRY,
   );
@@ -122,24 +122,24 @@ test('the shadcn components follow the skin', async ({ page }) => {
   await expect(greeting).toHaveAttribute('data-ready', 'true', {
     timeout: 20_000,
   });
-  await greeting.locator('[data-skin-option="neve"]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-skin', 'neve');
+  await greeting.locator('[data-skin-option="snow"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'snow');
   await expect(page.locator('.app-slot')).toHaveCSS(
     'background-color',
-    NEVE_PAGE,
+    SNOW_PAGE,
   );
-  await expect(greeting.locator('[data-skin-option="neve"]')).toHaveAttribute(
+  await expect(greeting.locator('[data-skin-option="snow"]')).toHaveAttribute(
     'aria-pressed',
     'true',
   );
-  // Neve points --primary at the text colour
-  await expect(greeting.locator('[data-skin-option="neve"]')).toHaveCSS(
+  // Snow points --primary at the text colour
+  await expect(greeting.locator('[data-skin-option="snow"]')).toHaveCSS(
     'background-color',
     'rgb(15, 31, 46)',
   );
   // The choice lasts across pages
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-skin', 'neve');
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'snow');
 });
 
 test('the skin picker follows a skin switched elsewhere', async ({ page }) => {
@@ -151,15 +151,16 @@ test('the skin picker follows a skin switched elsewhere', async ({ page }) => {
     timeout: 20_000,
   });
   // Another tool, such as the skin tuner of a demo site, switches the skin
-  await setSkin(page, 'dourado');
-  await expect(
-    greeting.locator('[data-skin-option="dourado"]'),
-  ).toHaveAttribute('aria-pressed', 'true');
+  await setSkin(page, 'gold');
+  await expect(greeting.locator('[data-skin-option="gold"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   // and the choice lasts across pages
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-skin', 'dourado');
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'gold');
   await setSkin(page, null);
-  await expect(greeting.locator('[data-skin-option="noel"]')).toHaveAttribute(
+  await expect(greeting.locator('[data-skin-option="holly"]')).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -170,15 +171,15 @@ test('each skin sets its own values', async ({ page }) => {
   const content = page.locator('.content-area').first();
   await content.locator('[data-slate-editor]').waitFor();
 
-  await setSkin(page, 'neve');
-  expect(await resolveColor(content, 'var(--brand)')).toBe(NEVE_BRAND);
-  // Agave rounds the quote from --radius; Neve's is square
+  await setSkin(page, 'snow');
+  expect(await resolveColor(content, 'var(--brand)')).toBe(SNOW_BRAND);
+  // Agave rounds the quote from --radius; Snow's is square
   await expect(
     content.locator('.slate-blockquote > .block-inner-container'),
   ).toHaveCSS('border-top-left-radius', '0px');
 
-  await setSkin(page, 'dourado');
-  expect(await resolveColor(content, 'var(--brand)')).toBe(DOURADO_BRAND);
+  await setSkin(page, 'gold');
+  expect(await resolveColor(content, 'var(--brand)')).toBe(GOLD_BRAND);
   await expect(content.locator('.slate-title')).toHaveCSS(
     'text-align',
     'center',
@@ -191,12 +192,12 @@ test('the dark bands have roles of their own', async ({ page }) => {
   const footer = page.locator('#footer');
   await header.waitFor();
 
-  // Noel: a gold ring on the cranberry header and the pine footer, through
+  // Holly: a gold ring on the cranberry header and the pine footer, through
   // Agave's --header-ring and --footer-ring
   expect(await resolveColor(header, 'var(--ring)')).toBe('rgb(243, 216, 142)');
   expect(await resolveColor(footer, 'var(--ring)')).toBe(GOLD);
 
-  for (const skin of [null, 'neve', 'dourado']) {
+  for (const skin of [null, 'snow', 'gold']) {
     await setSkin(page, skin);
     for (const band of [header, footer]) {
       const background = await band.evaluate(
@@ -205,7 +206,7 @@ test('the dark bands have roles of their own', async ({ page }) => {
       for (const role of ['--ring', '--accent', '--primary']) {
         expect(
           await resolveColor(band, `var(${role})`),
-          `${role} on the ${await band.getAttribute('id')} in ${skin ?? 'noel'}`,
+          `${role} on the ${await band.getAttribute('id')} in ${skin ?? 'holly'}`,
         ).not.toBe(background);
       }
     }
@@ -220,12 +221,12 @@ test('the search page follows the skin', async ({ page }) => {
   const field = page.locator('.content-area .search-field');
   await expect(submit).toHaveCSS('background-color', CRANBERRY);
 
-  await setSkin(page, 'neve');
+  await setSkin(page, 'snow');
   await expect(submit).toHaveCSS('background-color', 'rgb(15, 31, 46)');
   await expect(field).toHaveCSS('border-top-left-radius', '0px');
 
-  await setSkin(page, 'dourado');
-  await expect(submit).toHaveCSS('background-color', DOURADO_BRAND);
+  await setSkin(page, 'gold');
+  await expect(submit).toHaveCSS('background-color', GOLD_BRAND);
   await expect(field).toHaveCSS('border-top-left-radius', '999px');
 });
 
@@ -331,6 +332,6 @@ test('the editor shows the content as the Public UI does', async ({ page }) => {
   expect(await read(editor)).toEqual(inView);
 
   // A skin applies in the editor too, once data-skin is on <html>
-  await setSkin(page, 'neve');
-  expect(await resolveColor(editor, 'var(--brand)')).toBe(NEVE_BRAND);
+  await setSkin(page, 'snow');
+  expect(await resolveColor(editor, 'var(--brand)')).toBe(SNOW_BRAND);
 });

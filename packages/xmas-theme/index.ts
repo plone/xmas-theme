@@ -13,7 +13,7 @@ import { SKIN_TITLES, SKINS } from './slots/skins';
  */
 export default function install(config: ConfigType) {
   // The theme's skins replace Agave's, for the tools that switch skins, such
-  // as the skin tuner of a demo site. The first, Noel, is the default.
+  // as the skin tuner of a demo site. The first, Holly, is the default.
   config.settings.skins = SKINS.map((name) => ({
     name,
     title: SKIN_TITLES[name],

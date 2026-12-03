@@ -16,9 +16,9 @@
  * `data-surface="block"`.
  *
  * SKINS (values only)
- *   noel     the default: cranberry, pine and gold, serif headings
- *   neve     icy and square, a left-aligned navigation
- *   dourado  ivory and gold, centred, rounder
+ *   holly  the default: cranberry, pine and gold, serif headings
+ *   snow   icy and square, a left-aligned navigation
+ *   gold   ivory and gold, centred, rounder
  * A skin other than the default applies from `data-skin` on <html>.
  *
  * THEME TOKENS (read by this theme only)
@@ -28,12 +28,12 @@
  *   --title-bar-margin       the title's bar alignment
  *   and the frame's decoration, listed in publicui.css
  *
- * The header and footer are dark bands in Noel and Dourado, so the skins
+ * The header and footer are dark bands in Holly and Gold, so the skins
  * also set Agave's surface role tokens (--header-primary … --header-ring,
  * --footer-primary … --footer-ring): the roles each band re-points at.
  */
 
-/* ── NOEL · the default skin ── */
+/* ── HOLLY · the default skin ── */
 :where(.app-slot, .content-area) {
   --font-body: 'Funnel', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-heading: Georgia, 'Times New Roman', serif;
@@ -136,8 +136,8 @@
   --quote-image: none;
 }
 
-/* ── NEVE · icy and square ── */
-:where([data-skin='neve'] :is(.app-slot, .content-area)) {
+/* ── SNOW · icy and square ── */
+:where([data-skin='snow'] :is(.app-slot, .content-area)) {
   --font-heading: var(--font-body);
   --heading-weight: 600;
   --heading-tracking: -0.03em;
@@ -195,8 +195,8 @@
   --quote-background: #ffffff;
 }
 
-/* ── DOURADO · ivory and gold, centred ── */
-:where([data-skin='dourado'] :is(.app-slot, .content-area)) {
+/* ── GOLD · ivory and gold, centred ── */
+:where([data-skin='gold'] :is(.app-slot, .content-area)) {
   --font-size: 18px;
   --type-scale: 1.333;
   --heading-tracking: 0em;
