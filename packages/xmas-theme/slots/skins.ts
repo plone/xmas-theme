@@ -7,6 +7,13 @@ export const SKINS = ['noel', 'neve', 'dourado'] as const;
 export type Skin = (typeof SKINS)[number];
 export const DEFAULT_SKIN: Skin = 'noel';
 
+/** The skins' names that people read, in the theme's skin list. */
+export const SKIN_TITLES: Record<Skin, string> = {
+  noel: 'Noel',
+  neve: 'Neve',
+  dourado: 'Dourado',
+};
+
 const STORAGE_KEY = 'xmas-theme-skin';
 
 export function applySkin(skin: Skin) {
@@ -16,6 +23,11 @@ export function applySkin(skin: Skin) {
   } else {
     root.dataset.skin = skin;
   }
+  storeSkin(skin);
+}
+
+/** Remembers the skin for the visitor's next page loads. */
+export function storeSkin(skin: Skin) {
   try {
     localStorage.setItem(STORAGE_KEY, skin);
   } catch {

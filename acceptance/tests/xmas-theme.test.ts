@@ -142,6 +142,29 @@ test('the shadcn components follow the skin', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-skin', 'neve');
 });
 
+test('the skin picker follows a skin switched elsewhere', async ({ page }) => {
+  // Hydration can take longer than the default timeout on a cold start
+  test.setTimeout(30_000);
+  await page.goto(`/${PAGE_ID}`);
+  const greeting = page.locator('.season-greeting');
+  await expect(greeting).toHaveAttribute('data-ready', 'true', {
+    timeout: 20_000,
+  });
+  // Another tool, such as the skin tuner of a demo site, switches the skin
+  await setSkin(page, 'dourado');
+  await expect(
+    greeting.locator('[data-skin-option="dourado"]'),
+  ).toHaveAttribute('aria-pressed', 'true');
+  // and the choice lasts across pages
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'dourado');
+  await setSkin(page, null);
+  await expect(greeting.locator('[data-skin-option="noel"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
 test('each skin sets its own values', async ({ page }) => {
   await page.goto(`/${PAGE_ID}`);
   const content = page.locator('.content-area').first();

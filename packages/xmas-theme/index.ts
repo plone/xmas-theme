@@ -2,6 +2,7 @@ import type { ConfigType } from '@plone/registry';
 import type { BlockConfigBase } from '@plone/types';
 import ChristmasBannerBlockInfo from './blocks/ChristmasBanner';
 import SeasonGreeting from './slots/SeasonGreeting';
+import { SKIN_TITLES, SKINS } from './slots/skins';
 
 /**
  * A theme on top of Agave, with three skins. Its styles set Agave's and the
@@ -11,6 +12,13 @@ import SeasonGreeting from './slots/SeasonGreeting';
  * the add-ons of `@plone/aurora` include.
  */
 export default function install(config: ConfigType) {
+  // The theme's skins replace Agave's, for the tools that switch skins, such
+  // as the skin tuner of a demo site. The first, Noel, is the default.
+  config.settings.skins = SKINS.map((name) => ({
+    name,
+    title: SKIN_TITLES[name],
+  }));
+
   config.blocks.blocksConfig.christmasBanner =
     ChristmasBannerBlockInfo as unknown as BlockConfigBase;
 
