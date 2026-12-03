@@ -1,0 +1,11 @@
+{
+    "title": "Plone Aurora Xmas Theme",
+    "frontend_addon_name": "xmas-theme",
+    "project_slug": "xmas-theme",
+    "description": "A Plone Aurora theme on top of Agave, with Tailwind, shadcn components and three skins.",
+    "author": "Plone Foundation",
+    "email": "collective@plone.org",
+    "github_organization": "plone",
+    "npm_package_name": "@plone/xmas-theme",
+    "__template__": "aurora_addon"
+}

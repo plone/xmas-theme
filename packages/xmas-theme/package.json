@@ -1,0 +1,59 @@
+{
+  "name": "@plone/xmas-theme",
+  "version": "1.0.0-alpha.0",
+  "description": "A Plone Aurora theme on top of Agave, with Tailwind, shadcn components and three skins. An example of a theme built on Agave.",
+  "main": "index.ts",
+  "license": "MIT",
+  "keywords": [
+    "aurora-addon",
+    "aurora",
+    "plone",
+    "react",
+    "theme"
+  ],
+  "author": "Plone Foundation",
+  "homepage": "https://github.com/plone/xmas-theme#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/plone/xmas-theme.git",
+    "directory": "packages/xmas-theme"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dry-release": "release-it --dry-run",
+    "release": "release-it",
+    "release-major-alpha": "release-it major --preRelease=alpha",
+    "release-alpha": "release-it --preRelease=alpha"
+  },
+  "peerDependencies": {
+    "@plone/agave": "catalog:",
+    "@plone/plate": "catalog:",
+    "@plone/registry": "catalog:",
+    "i18next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@plone/agave": "catalog:",
+    "@plone/plate": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "release-it": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "type": "module",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "platejs": "^53.3.14",
+    "react-i18next": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tailwindcss": "catalog:"
+  }
+}
