@@ -1,7 +1,7 @@
 {
   "name": "@plone/xmas-theme-dev",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.0-alpha.1",
   "description": "A Plone Aurora theme on top of Agave, with Tailwind, shadcn components and three skins.",
   "author": "Plone Foundation",
   "homepage": "https://github.com/plone/xmas-theme",
