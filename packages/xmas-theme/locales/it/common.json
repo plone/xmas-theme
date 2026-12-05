@@ -7,9 +7,9 @@
       "message": "Vi auguriamo delle feste serene e un felice anno nuovo.",
       "skins": "Skin",
       "skin": {
-        "noel": "Noel",
-        "neve": "Neve",
-        "dourado": "Dourado"
+        "holly": "Agrifoglio",
+        "snow": "Neve",
+        "gold": "Oro"
       }
     },
     "banner": {

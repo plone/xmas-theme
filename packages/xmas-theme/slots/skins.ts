@@ -1,11 +1,18 @@
 /**
- * The theme's skins. `noel` is the default and needs no attribute; the
+ * The theme's skins. `holly` is the default and needs no attribute; the
  * others are switched by `data-skin` on `<html>`, which nothing in the
  * framework renders yet, so the skin picker sets it in the Public UI.
  */
-export const SKINS = ['noel', 'neve', 'dourado'] as const;
+export const SKINS = ['holly', 'snow', 'gold'] as const;
 export type Skin = (typeof SKINS)[number];
-export const DEFAULT_SKIN: Skin = 'noel';
+export const DEFAULT_SKIN: Skin = 'holly';
+
+/** The skins' names that people read, in the theme's skin list. */
+export const SKIN_TITLES: Record<Skin, string> = {
+  holly: 'Holly',
+  snow: 'Snow',
+  gold: 'Gold',
+};
 
 const STORAGE_KEY = 'xmas-theme-skin';
 
@@ -16,6 +23,11 @@ export function applySkin(skin: Skin) {
   } else {
     root.dataset.skin = skin;
   }
+  storeSkin(skin);
+}
+
+/** Remembers the skin for the visitor's next page loads. */
+export function storeSkin(skin: Skin) {
   try {
     localStorage.setItem(STORAGE_KEY, skin);
   } catch {

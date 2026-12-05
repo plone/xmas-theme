@@ -7,9 +7,9 @@
       "message": "Wishing you a joyful holiday season and a peaceful new year.",
       "skins": "Skin",
       "skin": {
-        "noel": "Noel",
-        "neve": "Neve",
-        "dourado": "Dourado"
+        "holly": "Holly",
+        "snow": "Snow",
+        "gold": "Gold"
       }
     },
     "banner": {

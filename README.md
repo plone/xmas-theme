@@ -8,7 +8,7 @@ It's the worked example for [creating a theme on top of Agave](https://plone-aur
 
 ## Features
 
-- Three skins, `noel` (the default), `neve` and `dourado`, which only set token values in `styles/tokens.css`.
+- Three skins, `holly` (the default), `snow` and `gold`, which only set token values in `styles/tokens.css`.
 - A Plone block, `christmasBanner`, and a Plate block, `alert`, styled with the block contract's classnames in `styles/content.css`.
 - A greeting above the content, built with Tailwind utilities and shadcn components, with a skin picker.
 - The page frame's decoration in `styles/publicui.css`, in the `custom` layer.

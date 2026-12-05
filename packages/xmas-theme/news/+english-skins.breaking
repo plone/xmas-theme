@@ -1,0 +1,1 @@
+Renamed the skins to English: `noel` is now `holly`, `neve` is now `snow`, and `dourado` is now `gold`. Set the new names in `data-skin`; a visitor's saved choice of an old name falls back to Holly, the default. @Humanaice

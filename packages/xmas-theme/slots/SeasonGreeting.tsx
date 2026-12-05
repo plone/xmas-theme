@@ -15,6 +15,7 @@ import {
   DEFAULT_SKIN,
   SKINS,
   storedSkin,
+  storeSkin,
   type Skin,
 } from './skins';
 
@@ -37,6 +38,21 @@ export default function SeasonGreeting() {
     if (stored) applySkin(stored);
     setSkin(stored ?? currentSkin());
     setReady(true);
+  }, []);
+
+  // Follows the skin when something else switches it, such as the skin
+  // tuner of a demo site, and remembers it as the visitor's choice.
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const next = currentSkin();
+      setSkin(next);
+      storeSkin(next);
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-skin'],
+    });
+    return () => observer.disconnect();
   }, []);
 
   const choose = (next: Skin) => {
