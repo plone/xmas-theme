@@ -8,6 +8,18 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-alpha.4 (2026-12-06)
+
+
+### Breaking
+
+- Renamed the skins to English: `noel` is now `holly`, `neve` is now `snow`, and `dourado` is now `gold`. Set the new names in `data-skin`; a visitor's saved choice of an old name falls back to Holly, the default. @Humanaice 
+
+
+### Feature
+
+- Declared the theme's skins in `config.settings.skins`, for the tools that switch skins, such as the skin tuner. The skin buttons of the greeting now follow a skin that something else switches. @Humanaice 
+
 ## 1.0.0-alpha.3 (2026-12-03)
 
 

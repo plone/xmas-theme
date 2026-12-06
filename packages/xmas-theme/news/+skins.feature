@@ -1,1 +1,0 @@
-Declared the theme's skins in `config.settings.skins`, for the tools that switch skins, such as the skin tuner. The skin buttons of the greeting now follow a skin that something else switches. @Humanaice
